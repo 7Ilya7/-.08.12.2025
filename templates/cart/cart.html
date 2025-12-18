@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Корзина | GadgetHub{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cart/cart.css' %}">
+<style>
+    @keyframes fadeOut {
+        from { opacity: 1; transform: translateY(0); }
+        to { opacity: 0; transform: translateY(-20px); }
+    }
+    .fade-out {
+        animation: fadeOut 0.3s ease forwards;
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="block-container">
+    <section class="cart-page">
+        <div class="container">
+            <h1 class="page-title">Корзина покупок</h1>
+            <div class="cart-layout">
+                <div class="cart-main">
+                    <div class="cart-items">
+                        {% if cart_items %}
+                            {% for item in cart_items %}
+                            <div class="cart-item" data-item-id="{{ item.id }}">
+                                <div class="item-image">
+                                    {% if item.product.get_image_name %}
+                                    <img src="{% static 'images/'|add:item.product.get_image_name %}" 
+                                         alt="{{ item.product.name }}">
+                                    {% else %}
+                                    {% endif %}
+                                </div>
+                                <div class="item-details">
+                                    <div class="item-header">
+                                        <h3 class="item-title">{{ item.product.name }}</h3>
+                                        <button class="item-remove" data-item-id="{{ item.id }}">
+                                        </button>
+                                    </div>
+                                    <div class="item-options">
+                                        <span class="option">Категория: {{ item.product.category.name }}</span>
+                                        {% if item.selected_characteristics %}
+                                            {% for key, value in item.selected_characteristics.items %}
+                                            <span class="option">{{ key }}: {{ value }}</span>
+                                            {% endfor %}
+                                        {% endif %}
+                                    </div>
+                                    <div class="item-price">
+                                        {% if item.product.old_price %}
+                                        <span class="old-price">{{ item.product.old_price }} ₽</span>
+                                        {% endif %}
+                                        <span class="current-price">{{ item.product.price }} ₽</span>
+                                    </div>
+                                </div>
+                                <div class="item-quantity">
+                                    <button class="quantity-btn minus" data-action="decrease">-</button>
+                                    <input type="number" 
+                                           class="quantity-input" 
+                                           value="{{ item.quantity }}" 
+                                           min="1" 
+                                           max="{{ item.product.stock }}"
+                                           data-item-id="{{ item.id }}">
+                                    <button class="quantity-btn plus" data-action="increase">+</button>
+                                </div>
+                                <div class="item-total">
+                                    <span class="total-price">{{ item.get_total_price }} ₽</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="empty-cart">
+                                <div class="cart-header">
+                                    <h1>Корзина покупок</h1>
+                                </div>
+                                <div class="empty-content">
+                                    <h2>Ваша корзина пуста</h2>
+                                    <p>Добавьте товары из каталога, чтобы увидеть их здесь</p>
+                                    <a href="{% url 'products:catalog' %}" class="btn btn-primary">Перейти в каталог</a>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% if cart_items %}
+                <div class="cart-summary">
+                    <div class="summary-card">
+                        <h3 class="summary-title">Итоговая стоимость</h3>
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Товары ({{ total_quantity }} шт.)</span>
+                                <span>{{ subtotal }} ₽</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Доставка</span>
+                                <span>Бесплатно</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Итого к оплате</span>
+                                <span class="total-amount">{{ total }} ₽</span>
+                            </div>
+                        </div>
+                        <div class="summary-actions">
+                            <button class="btn btn-primary btn-checkout" onclick="alert('Функция оформления заказа в разработке')">
+                                Оформить заказ
+                            </button>
+                            <a href="{% url 'products:catalog' %}" class="btn btn-outline">Продолжить покупки</a>
+                            <form method="post" action="{% url 'cart:cart_clear' %}" class="mt-2">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-link text-danger" onclick="return confirm('Очистить всю корзину?')">
+                                    Очистить корзину
+                                </button>
+                            </form>
+                        </div>
+                        <div class="summary-features">
+                            <div class="feature">
+                                <span>Гарантия 2 года</span>
+                            </div>
+                            <div class="feature">
+                                <span>Бесплатная доставка</span>
+                            </div>
+                            <div class="feature">
+                                <span>Возврат 14 дней</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    function getCSRFToken() {
+        const cookieValue = document.cookie
+            .split('; ')
+            .find(row => row.startsWith('csrftoken='))
+            ?.split('=')[1];
+        return cookieValue;
+    }
+    document.querySelectorAll('.quantity-btn').forEach(btn => {
+        btn.addEventListener('click', async function() {
+            const itemElement = this.closest('.cart-item');
+            const itemId = itemElement.dataset.itemId;
+            const input = itemElement.querySelector('.quantity-input');
+            let quantity = parseInt(input.value);
+            if (this.classList.contains('minus')) {
+                if (quantity > 1) {
+                    quantity -= 1;
+                }
+            } else if (this.classList.contains('plus')) {
+                const max = parseInt(input.getAttribute('max'));
+                if (quantity < max) {
+                    quantity += 1;
+                } else {
+                    alert(`Доступно только ${max} шт. на складе`);
+                    return;
+                }
+            }
+            try {
+                const response = await fetch(`/cart/update/${itemId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRFToken': getCSRFToken(),
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ quantity: quantity })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    if (data.deleted) {
+                        itemElement.classList.add('fade-out');
+                        setTimeout(() => {
+                            itemElement.remove();
+                            location.reload();
+                        }, 300);
+                    } else {
+                        input.value = data.quantity;
+                        itemElement.querySelector('.total-price').textContent = 
+                            data.item_total.toLocaleString('ru-RU') + ' ₽';
+                        location.reload();
+                    }
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Произошла ошибка при обновлении');
+            }
+        });
+    });
+    document.querySelectorAll('.quantity-input').forEach(input => {
+        input.addEventListener('change', async function() {
+            const itemId = this.closest('.cart-item').dataset.itemId;
+            let quantity = parseInt(this.value);
+            const max = parseInt(this.getAttribute('max'));
+            if (isNaN(quantity) || quantity < 1) {
+                quantity = 1;
+                this.value = 1;
+            }
+            if (quantity > max) {
+                alert(`Доступно только ${max} шт. на складе`);
+                quantity = max;
+                this.value = max;
+            }
+            try {
+                const response = await fetch(`/cart/update/${itemId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRFToken': getCSRFToken(),
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ quantity: quantity })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    if (data.deleted) {
+                        this.closest('.cart-item').remove();
+                        location.reload();
+                    } else {
+                        this.value = data.quantity;
+                        location.reload();
+                    }
+                } else {
+                    alert(data.message);
+                    this.value = this.defaultValue;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Произошла ошибка');
+            }
+        });
+    });
+    document.querySelectorAll('.item-remove').forEach(btn => {
+        btn.addEventListener('click', async function() {
+            const itemId = this.dataset.itemId;
+            const itemElement = document.querySelector(`[data-item-id="${itemId}"]`);
+            if (!confirm('Удалить товар из корзины?')) return;
+            try {
+                const response = await fetch(`/cart/remove/${itemId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRFToken': getCSRFToken()
+                    }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    itemElement.classList.add('fade-out');
+                    setTimeout(() => {
+                        itemElement.remove();
+                        location.reload();
+                    }, 300);
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Произошла ошибка при удалении');
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

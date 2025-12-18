@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Оформление заказа - GadgetHub{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/orders/order_create.css' %}">
+{% endblock %}
+{% block content %}
+<div class="block-container">
+    <section class="order-page">
+        <div class="container">
+            <h1 class="page-title">Оформление заказа</h1>
+            <div class="order-steps">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Корзина</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Доставка</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Оплата</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Подтверждение</div>
+                </div>
+            </div>
+            <div class="order-layout">
+                <div class="order-form">
+                    <form class="checkout-form">
+                        <div class="form-section">
+                            <h3>Данные покупателя</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="first_name">Имя *</label>
+                                    <input type="text" id="first_name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="last_name">Фамилия *</label>
+                                    <input type="text" id="last_name" required>
+                                </div>
+                            </div> 
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон *</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3>Адрес доставки</h3>
+                            <div class="form-group">
+                                <label for="address">Адрес *</label>
+                                <textarea id="address" rows="3" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">Город *</label>
+                                    <input type="text" id="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="postal_code">Индекс *</label>
+                                    <input type="text" id="postal_code" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3>Способ доставки</h3>
+                            <div class="delivery-options">
+                                <label class="delivery-option active">
+                                    <input type="radio" name="delivery" value="courier" checked>
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <h4>Курьерская доставка</h4>
+                                            <span class="option-price">Бесплатно</span>
+                                        </div>
+                                        <p>Доставка курьером на следующий день</p>
+                                    </div>
+                                </label>
+                                <label class="delivery-option">
+                                    <input type="radio" name="delivery" value="pickup">
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <h4>Самовывоз</h4>
+                                            <span class="option-price">Бесплатно</span>
+                                        </div>
+                                        <p>Забрать из нашего магазина по адресу: г. Москва, ул. Технологическая, 15</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3>Способ оплаты</h3>
+                            <div class="payment-options">
+                                <label class="payment-option active">
+                                    <input type="radio" name="payment" value="card" checked>
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <h4>Банковской картой</h4>
+                                            <i class="bi bi-credit-card"></i>
+                                        </div>
+                                        <p>Оплата онлайн банковской картой</p>
+                                    </div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="cash">
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <h4>Наличными при получении</h4>
+                                            <i class="bi bi-cash"></i>
+                                        </div>
+                                        <p>Оплата наличными курьеру или в магазине</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3>Комментарий к заказу</h3>
+                            <div class="form-group">
+                                <textarea id="comment" rows="3" placeholder="Укажите время доставки или другие пожелания..."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="order-summary">
+                    <div class="summary-card">
+                        <h3 class="summary-title">Ваш заказ</h3>
+                        <div class="order-items">
+                            <div class="order-item">
+                                <div class="item-info">
+                                    <h4>iPhone 15 Pro Max</h4>
+                                    <span class="item-qty">1 шт.</span>
+                                </div>
+                                <div class="item-price">119 999 ₽</div>
+                            </div>
+                            <div class="order-item">
+                                <div class="item-info">
+                                    <h4>AirPods Pro 2</h4>
+                                    <span class="item-qty">2 шт.</span>
+                                </div>
+                                <div class="item-price">39 998 ₽</div>
+                            </div>
+                        </div>
+                        <div class="summary-totals">
+                            <div class="total-row">
+                                <span>Товары</span>
+                                <span>159 997 ₽</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Доставка</span>
+                                <span>Бесплатно</span>
+                            </div>
+                            <div class="total-row grand-total">
+                                <span>Итого</span>
+                                <span>159 997 ₽</span>
+                            </div>
+                        </div> 
+                        <div class="summary-agreement">
+                            <label class="checkbox">
+                                <input type="checkbox" required>
+                                <span>Я согласен с <a href="#">условиями покупки</a></span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-submit">Подтвердить заказ</button>
+                        
+                        <div class="security-info">
+                            <i class="bi bi-shield-check"></i>
+                            <span>Ваши данные защищены. Мы не передаем информацию третьим лицам.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.delivery-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.delivery-option').forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                this.querySelector('input').checked = true;
+            });
+        });
+        document.querySelectorAll('.payment-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                this.querySelector('input').checked = true;
+            });
+        });
+        document.querySelector('.btn-submit').addEventListener('click', function() {
+            const form = document.querySelector('.checkout-form');
+            const agreement = document.querySelector('.summary-agreement input[type="checkbox"]');
+            
+            if (!agreement.checked) {
+                alert('Пожалуйста, согласитесь с условиями покупки');
+                return;
+            }
+            alert('Заказ успешно оформлен! Спасибо за покупку.');
+            window.location.href = '/';
+        });
+    });
+</script>
+{% endblock %}

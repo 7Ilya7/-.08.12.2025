@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Регистрация | GadgetHub{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/accounts/auth.css' %}">
+{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1>Создать аккаунт</h1>
+            <p class="auth-subtitle">Присоединяйтесь к сообществу GadgetHub</p>
+        </div>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="first_name" class="form-label">
+                        Имя
+                    </label>
+                    <input type="text" id="first_name" name="first_name" class="form-input" 
+                           placeholder="Ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="last_name" class="form-label">
+                        Фамилия
+                    </label>
+                    <input type="text" id="last_name" name="last_name" class="form-input" 
+                           placeholder="Ваша фамилия">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="email" class="form-label">
+                    Email
+                </label>
+                    <input type="email" id="email" name="email" class="form-input" 
+                       placeholder="example@email.com">
+            </div>
+            <div class="form-group">
+                <label for="username" class="form-label">
+                    Имя пользователя
+                </label>
+                <input type="text" id="username" name="username" class="form-input" 
+                       placeholder="Придумайте логин">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password1" class="form-label">
+                        Пароль
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="password1" name="password1" class="form-input" 
+                               placeholder="Создайте пароль">
+                        <button type="button" class="password-toggle" data-target="password1">
+                            
+                        </button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-meter">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <span class="strength-text" id="strengthText">Надежность пароля</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password2" class="form-label">
+                        Подтверждение
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="password2" name="password2" class="form-input" 
+                               placeholder="Повторите пароль">
+                        <button type="button" class="password-toggle" data-target="password2">
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group terms-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="terms" required>
+                    <span class="checkbox-custom"></span>
+                    <span class="checkbox-text">
+                        Я принимаю <a href="#" class="terms-link">Условия использования</a> 
+                        и согласен с <a href="#" class="terms-link">Политикой конфиденциальности</a>
+                    </span>
+                </label>
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="newsletter">
+                    <span class="checkbox-custom"></span>
+                    Получать новости и специальные предложения
+                </label>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary btn-block">
+                    Зарегистрироваться
+                </button>
+            </div>
+            {% if form.errors %}
+            <div class="alert alert-error">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        {{ error }}<br>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if messages %}
+            <div class="alert alert-success">
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </form>
+        <div class="auth-divider">
+            <span>или</span>
+        </div>
+        <div class="social-auth">
+            <button type="button" class="social-btn google">
+                Зарегистрироваться через Google
+            </button>
+            <button type="button" class="social-btn vk">
+                Зарегистрироваться через ВКонтакте
+            </button>
+        </div>
+        <div class="auth-footer">
+            <p>Уже есть аккаунт? <a href="{% url 'accounts:login' %}" class="auth-link">Войти</a></p>
+        </div>
+    </div>
+</div>
+<script>
+document.querySelectorAll('.password-toggle').forEach(button => {
+    button.addEventListener('click', function() {
+        const targetId = this.getAttribute('data-target');
+        const passwordInput = document.getElementById(targetId);
+        const icon = this.querySelector('i');
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    });
+});
+const passwordInput = document.getElementById('password1');
+const strengthFill = document.getElementById('strengthFill');
+const strengthText = document.getElementById('strengthText');
+function checkPasswordStrength(password) {
+    let strength = 0;
+    if (password.length >= 8) strength++;
+    if (/[A-Z]/.test(password)) strength++;
+    if (/[0-9]/.test(password)) strength++;
+    if (/[^A-Za-z0-9]/.test(password)) strength++;
+    return strength;
+}
+passwordInput.addEventListener('input', function() {
+    const password = this.value;
+    const strength = checkPasswordStrength(password);
+    strengthFill.style.width = strength * 25 + '%';
+    switch(strength) {
+        case 0:
+            strengthFill.style.backgroundColor = '#ff4444';
+            strengthText.textContent = 'Очень слабый';
+            break;
+        case 1:
+            strengthFill.style.backgroundColor = '#ff8800';
+            strengthText.textContent = 'Слабый';
+            break;
+        case 2:
+            strengthFill.style.backgroundColor = '#ffbb33';
+            strengthText.textContent = 'Средний';
+            break;
+        case 3:
+            strengthFill.style.backgroundColor = '#00C851';
+            strengthText.textContent = 'Хороший';
+            break;
+        case 4:
+            strengthFill.style.backgroundColor = '#007E33';
+            strengthText.textContent = 'Отличный';
+            break;
+    }
+});
+const password2 = document.getElementById('password2');
+password2.addEventListener('input', function() {
+    if (passwordInput.value !== this.value && this.value !== '') {
+        this.style.borderColor = '#ff4444';
+    } else {
+        this.style.borderColor = '';
+    }
+});
+const registerForm = document.querySelector('.auth-form');
+registerForm.addEventListener('submit', function(e) {
+    const password1 = document.getElementById('password1').value;
+    const password2 = document.getElementById('password2').value;
+    const termsChecked = document.querySelector('input[name="terms"]').checked;
+    if (!termsChecked) {
+        e.preventDefault();
+        alert('Пожалуйста, примите условия использования');
+        return;
+    }
+    if (password1 !== password2) {
+        e.preventDefault();
+        alert('Пароли не совпадают');
+        return;
+    }
+    const strength = checkPasswordStrength(password1);
+    if (strength < 2) {
+        e.preventDefault();
+        alert('Пароль слишком слабый. Используйте минимум 8 символов, заглавные буквы и цифры.');
+        return;
+    }
+});
+</script>
+{% endblock %}

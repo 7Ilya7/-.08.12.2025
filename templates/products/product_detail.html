@@ -1,0 +1,290 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ product.name }} - GadgetHub{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/products/product_detail.css' %}">
+{% endblock %}
+{% block content %}
+<div class="block-container">
+    <section class="product-detail-page">
+        <div class="container">
+            <nav class="breadcrumbs">
+                <a href="/">Главная</a>
+                <span>›</span>
+                <a href="/products/">Каталог</a>
+                <span>›</span>
+                <a href="/products/?category=1">Смартфоны</a>
+                <span>›</span>
+                <span class="current">iPhone 15 Pro Max</span>
+            </nav>
+            <div class="product-main">
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <div class="image-placeholder large">
+                        </div>
+                    </div>
+                    <div class="thumbnails">
+                        <div class="thumbnail active">
+                            <div class="image-placeholder small">
+                            </div>
+                        </div>
+                        <div class="thumbnail">
+                            <div class="image-placeholder small">
+                            </div>
+                        </div>
+                        <div class="thumbnail">
+                            <div class="image-placeholder small">
+                            </div>
+                        </div>
+                        <div class="thumbnail">
+                            <div class="image-placeholder small">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-header">
+                        <span class="product-badge">Новинка</span>
+                        <h1 class="product-title">iPhone 15 Pro Max 256GB</h1>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-half"></i>
+                            </div>
+                            <span class="rating-value">4.5</span>
+                            <span class="reviews-count">(24 отзыва)</span>
+                        </div>
+                    </div>
+                    <div class="product-price-block">
+                        <div class="current-price">119 999 ₽</div>
+                        <div class="old-price">129 999 ₽</div>
+                        <div class="discount">-10%</div>
+                    </div>
+                    <div class="product-options">
+                        <div class="option-group">
+                            <h4>Цвет</h4>
+                            <div class="option-buttons">
+                                <button class="option-btn active" data-value="black">Черный</button>
+                                <button class="option-btn" data-value="white">Белый</button>
+                                <button class="option-btn" data-value="blue">Синий</button>
+                            </div>
+                        </div>
+                        <div class="option-group">
+                            <h4>Память</h4>
+                            <div class="option-buttons">
+                                <button class="option-btn" data-value="128">128GB</button>
+                                <button class="option-btn active" data-value="256">256GB</button>
+                                <button class="option-btn" data-value="512">512GB</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn minus">-</button>
+                            <input type="number" class="quantity-input" value="1" min="1" max="10">
+                            <button class="quantity-btn plus">+</button>
+                        </div>
+                        <button class="btn btn-primary btn-buy">Купить сейчас</button>
+                        <button class="btn btn-outline btn-cart">В корзину</button>
+                        <button class="btn-icon btn-favorite">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-short-description">
+                        <h4>Краткое описание</h4>
+                        <ul>
+                            <li>Титановый корпус</li>
+                            <li>Камера 48 МП</li>
+                            <li>Процессор A17 Pro</li>
+                            <li>Динамический остров</li>
+                            <li>Беспроводная зарядка</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="product-details">
+                <div class="details-tabs">
+                    <button class="tab-btn active" data-tab="description">Описание</button>
+                    <button class="tab-btn" data-tab="specs">Характеристики</button>
+                    <button class="tab-btn" data-tab="reviews">Отзывы (24)</button>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="description">
+                        <h3>Подробное описание</h3>
+                        <p>iPhone 15 Pro Max — самый мощный и продвинутый iPhone в истории. Титановый корпус делает его самым легким Pro-моделью. Камера 48 МП позволяет делать невероятные фотографии даже в условиях низкой освещенности.</p>
+                        <p>Новый процессор A17 Pro обеспечивает максимальную производительность для игр и профессиональных приложений. Динамический остров предоставляет быстрый доступ к уведомлениям и активности.</p>
+                    </div>
+                    <div class="tab-pane" id="specs">
+                        <h3>Технические характеристики</h3>
+                        <table class="specs-table">
+                            <tr>
+                                <td>Экран</td>
+                                <td>6.7" Super Retina XDR</td>
+                            </tr>
+                            <tr>
+                                <td>Процессор</td>
+                                <td>A17 Pro</td>
+                            </tr>
+                            <tr>
+                                <td>Память</td>
+                                <td>256GB</td>
+                            </tr>
+                            <tr>
+                                <td>Камера</td>
+                                <td>48 МП + 12 МП + 12 МП</td>
+                            </tr>
+                            <tr>
+                                <td>Батарея</td>
+                                <td>4422 мАч</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="tab-pane" id="reviews">
+                        <h3>Отзывы покупателей</h3>
+                        <div class="review-form">
+                            <h4>Оставить отзыв</h4>
+                            <form>
+                                <div class="form-group">
+                                    <label>Ваша оценка</label>
+                                    <div class="rating-input">
+                                        <i class="bi bi-star" data-rating="1"></i>
+                                        <i class="bi bi-star" data-rating="2"></i>
+                                        <i class="bi bi-star" data-rating="3"></i>
+                                        <i class="bi bi-star" data-rating="4"></i>
+                                        <i class="bi bi-star" data-rating="5"></i>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <textarea placeholder="Ваш отзыв..." rows="4"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<div class="block-container">
+    <section class="related-products">
+        <div class="container">
+            <h2>Похожие товары</h2>
+            <div class="products-grid mini">
+                <div class="product-item mini">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">iPhone 15 Pro</h3>
+                        <div class="product-price">
+                            <span class="current-price">99 999 ₽</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-item mini">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Samsung S24 Ultra</h3>
+                        <div class="product-price">
+                            <span class="current-price">89 999 ₽</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-item mini">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Google Pixel 8 Pro</h3>
+                        <div class="product-price">
+                            <span class="current-price">79 999 ₽</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-item mini">
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Xiaomi 14 Pro</h3>
+                        <div class="product-price">
+                            <span class="current-price">69 999 ₽</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const group = this.closest('.option-group');
+                group.querySelectorAll('.option-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        const quantityInput = document.querySelector('.quantity-input');
+        document.querySelector('.quantity-btn.minus').addEventListener('click', () => {
+            let value = parseInt(quantityInput.value);
+            if (value > 1) quantityInput.value = value - 1;
+        });
+        document.querySelector('.quantity-btn.plus').addEventListener('click', () => {
+            let value = parseInt(quantityInput.value);
+            if (value < 10) quantityInput.value = value + 1;
+        });
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        document.querySelectorAll('.rating-input i').forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = this.getAttribute('data-rating');
+                const stars = this.parentElement.querySelectorAll('i');
+                stars.forEach((s, index) => {
+                    if (index < rating) {
+                        s.classList.remove('bi-star');
+                        s.classList.add('bi-star-fill');
+                    } else {
+                        s.classList.remove('bi-star-fill');
+                        s.classList.add('bi-star');
+                    }
+                });
+            });
+        });
+        document.querySelector('.btn-cart').addEventListener('click', function() {
+            alert('Товар добавлен в корзину!');
+        });
+        document.querySelector('.btn-favorite').addEventListener('click', function() {
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('bi-heart')) {
+                icon.classList.remove('bi-heart');
+                icon.classList.add('bi-heart-fill');
+                alert('Товар добавлен в избранное!');
+            } else {
+                icon.classList.remove('bi-heart-fill');
+                icon.classList.add('bi-heart');
+                alert('Товар удален из избранного!');
+            }
+        });
+    });
+</script>
+{% endblock %}

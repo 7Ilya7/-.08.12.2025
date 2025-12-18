@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Главная страница | GadgetHub{% endblock %}
+{% block content %}
+    <div class="block-container">
+        <section class="hero-block">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="hero-badge">Акция недели</span>
+                    <h1 class="hero-title">Новые смартфоны 2025</h1>
+                    <p class="lead">Скидка 25% на все новинки. Только до конца месяца. Бесплатная доставка по Ульяновску.</p>
+                    <div class="hero-actions">
+                        <a href="/products/" class="btn btn-primary">Смотреть каталог</a>
+                        <a href="/products/?category=1" class="btn btn-secondary">Только смартфоны</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="block-container">
+        <section class="categories-block">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Популярные категории</h2>
+                    <p>Выберите интересующую вас категорию товаров</p>
+                </div>
+                <div class="categories-grid">
+                    <a href="/products/?category=1" class="category-card">
+                        <div class="category-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <h3>Смартфоны</h3>
+                        <p>iPhone, Samsung, Xiaomi и другие</p>
+                    </a>
+                    <a href="/products/?category=2" class="category-card">
+                        <div class="category-icon">
+                            <i class="bi bi-laptop"></i>
+                        </div>
+                        <h3>Ноутбуки</h3>
+                        <p>Игровые, офисные и ультрабуки</p>
+                    </a>
+                    <a href="/products/?category=3" class="category-card">
+                        <div class="category-icon">
+                            <i class="bi bi-tablet"></i>
+                        </div>
+                        <h3>Планшеты</h3>
+                        <p>iPad и Android планшеты</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="block-container">
+        <section class="slider-block">
+            <div class="container">
+                <div class="slider-header">
+                    <div>
+                        <h2>Новинки</h2>
+                        <p>Самые последние поступления в магазине</p>
+                    </div>
+                    <div class="slider-controls">
+                        <button class="slider-btn" id="prev-slide">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+                        <button class="slider-btn" id="next-slide">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-track" id="new-products-slider">
+                        <div class="slider-slide">
+                            <div class="slide-content">
+                                <span class="slide-badge">Новинка</span>
+                                <h3>iPhone 15 Pro Max</h3>
+                                <p style="color: var(--medium-gray); margin: 12px 0 20px;">
+                                    Титановый корпус, камера 48 МП, процессор A17 Pro.
+                                </p>
+                                <div class="price">
+                                    <span class="old-price">129 999 ₽</span>
+                                    <span>119 999 ₽</span>
+                                </div>
+                                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                                    <a href="/products/1/iphone-15-pro-max/" class="btn btn-primary">Подробнее</a>
+                                    <a href="/cart/add/1/" class="btn btn-outline">В корзину</a>
+                                </div>
+                            </div>
+                            <div class="slide-image">
+                                <div class="slide-image-placeholder">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slider-slide">
+                            <div class="slide-content">
+                                <span class="slide-badge">Бестселлер</span>
+                                <h3>Samsung Galaxy S24 Ultra</h3>
+                                <p style="color: var(--medium-gray); margin: 12px 0 20px;">
+                                    Искусственный интеллект, перо S Pen, камера 200 МП.
+                                </p>
+                                <div class="price">
+                                    <span class="old-price">94 999 ₽</span>
+                                    <span>89 999 ₽</span>
+                                </div>
+                                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                                    <a href="/products/2/samsung-galaxy-s24-ultra/" class="btn btn-primary">Подробнее</a>
+                                    <a href="/cart/add/2/" class="btn btn-outline">В корзину</a>
+                                </div>
+                            </div>
+                            <div class="slide-image">
+                                <div class="slide-image-placeholder">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slider-dots">
+                        <span class="slider-dot active" data-slide="0"></span>
+                        <span class="slider-dot" data-slide="1"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="block-container">
+        <section class="features-block">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Почему выбирают нас</h2>
+                    <p>Наши преимущества перед другими магазинами</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-truck"></i>
+                        </div>
+                        <h3>Быстрая доставка</h3>
+                        <p>Доставка по Ульяновску за 2 часа, по России — 1-3 дня.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h3>Гарантия 2 года</h3>
+                        <p>Официальная гарантия на все товары.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-arrow-left-right"></i>
+                        </div>
+                        <h3>Легкий возврат</h3>
+                        <p>Возврат товара в течение 14 дней.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-cash-coin"></i>
+                        </div>
+                        <h3>Рассрочка 0%</h3>
+                        <p>Рассрочка на 12 месяцев без переплат.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+{% endblock %}
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const sliderTrack = document.getElementById('new-products-slider');
+        const dots = document.querySelectorAll('.slider-dot');
+        const prevBtn = document.getElementById('prev-slide');
+        const nextBtn = document.getElementById('next-slide');
+        let currentSlide = 0;
+        const totalSlides = 2;
+        function updateSlider() {
+            sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+        let slideInterval = setInterval(nextSlide, 5000);
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            resetInterval();
+        });
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            resetInterval();
+        });
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                updateSlider();
+                resetInterval();
+            });
+        });
+        sliderTrack.addEventListener('mouseenter', () => clearInterval(slideInterval));
+        sliderTrack.addEventListener('mouseleave', () => slideInterval = setInterval(nextSlide, 5000));
+        updateSlider();
+    });
+</script>
+{% endblock %}

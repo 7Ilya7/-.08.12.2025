@@ -1,0 +1,278 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Мой профиль | GadgetHub{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/accounts/profiles.css' %}">
+{% endblock %}
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <div class="avatar-circle">
+                {% if user.first_name %}
+                    {{ user.first_name|first }}{{ user.last_name|first }}
+                {% else %}
+                    {{ user.username|first|upper }}
+                {% endif %}
+            </div>
+            <button class="avatar-upload">
+            </button>
+        </div>
+        <div class="profile-info">
+            <h1>
+                {% if user.first_name %}
+                    {{ user.first_name }} {{ user.last_name }}
+                {% else %}
+                    {{ user.username }}
+                {% endif %}
+            </h1>
+            <p class="profile-username">{{ user.username }}</p>
+            <p class="profile-email">{{ user.email }}</p>
+            <div class="profile-stats">
+                <div class="stat">
+                    <span class="stat-value">12</span>
+                    <span class="stat-label">Заказов</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">8</span>
+                    <span class="stat-label">В избранном</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">3</span>
+                    <span class="stat-label">Отзывов</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="profile-content">
+        <div class="profile-sidebar">
+            <nav class="profile-nav">
+                <a href="#personal" class="nav-item active">
+                    Личные данные
+                </a>
+                <a href="#orders" class="nav-item">
+                    Мои заказы
+                </a>
+                <a href="#wishlist" class="nav-item">
+                    Избранное
+                </a>
+                <a href="#addresses" class="nav-item">
+                    Адреса доставки
+                </a>
+                <a href="#security" class="nav-item">
+                    Безопасность
+                </a>
+                <a href="#notifications" class="nav-item">
+                    Уведомления
+                </a>
+            </nav>
+        </div>
+        <div class="profile-main">
+            <section id="personal" class="profile-section active">
+                <div class="section-header">
+                    <h2>Личные данные</h2>
+                    <button class="btn btn-outline edit-btn">Редактировать</button>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Имя</label>
+                        <p class="info-value">{{ user.first_name|default:"Не указано" }}</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Фамилия</label>
+                        <p class="info-value">{{ user.last_name|default:"Не указана" }}</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Email</label>
+                        <p class="info-value">{{ user.email }}</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Телефон</label>
+                        <p class="info-value">+7 (999) 999-99-99</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Дата рождения</label>
+                        <p class="info-value">01.01.2025</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Дата регистрации</label>
+                        <p class="info-value">{{ user.date_joined|date:"d.m.Y" }}</p>
+                    </div>
+                </div>
+            </section>
+            <section id="orders" class="profile-section">
+                <div class="section-header">
+                    <h2>Мои заказы</h2>
+                    <a href="#" class="btn btn-outline">Все заказы</a>
+                </div>
+                <div class="orders-list">
+                    {% for order in recent_orders %}
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div>
+                                <span class="order-number">Заказ #{{ order.id }}</span>
+                                <span class="order-date">{{ order.created_at|date:"d.m.Y" }}</span>
+                            </div>
+                            <span class="order-status status-{{ order.status }}">{{ order.get_status_display }}</span>
+                        </div>
+                        <div class="order-products">
+                            {% for item in order.items.all|slice:":3" %}
+                            <div class="product-item">
+                                <div class="product-image">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="product-info">
+                                    <h4>{{ item.product.name }}</h4>
+                                    <p>Количество: {{ item.quantity }}</p>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="order-footer">
+                            <div class="order-total">
+                                Итого: {{ order.total_price }} ₽
+                            </div>
+                            <div class="order-actions">
+                                <a href="{% url 'orders:detail' order.id %}" class="btn btn-outline btn-sm">Подробнее</a>
+                                <button class="btn btn-primary btn-sm">Повторить заказ</button>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="empty-state">
+                        <h3>Заказов пока нет</h3>
+                        <p>Совершите свою первую покупку в нашем магазине!</p>
+                        <a href="{% url 'products:catalog' %}" class="btn btn-primary">Перейти в каталог</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            <section id="wishlist" class="profile-section">
+                <div class="section-header">
+                    <h2>Избранное</h2>
+                    <span class="wishlist-count">{{ wishlist_count }} товаров</span>
+                </div>
+                <div class="wishlist-grid">
+                    {% for item in wishlist %}
+                    <div class="wishlist-item">
+                        <div class="product-image">
+                        </div>
+                        <h4>{{ item.product.name }}</h4>
+                        <p class="product-price">{{ item.product.price }} ₽</p>
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-sm">В корзину</button>
+                            <button class="btn btn-outline btn-sm remove-wishlist">
+                            </button>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="empty-state">
+                        <h3>Избранное пусто</h3>
+                        <p>Добавляйте товары в избранное, чтобы не потерять</p>
+                        <a href="{% url 'products:catalog' %}" class="btn btn-primary">Найти товары</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            <section id="addresses" class="profile-section">
+                <div class="section-header">
+                    <h2>Адреса доставки</h2>
+                    <button class="btn btn-primary">Добавить адрес</button>
+                </div>
+                <div class="addresses-grid">
+                    <div class="address-card primary">
+                        <div class="address-header">
+                            <span class="address-title">Основной адрес</span>
+                            <span class="address-default">По умолчанию</span>
+                        </div>
+                        <p class="address-text">
+                            г. Ульяновск, ул. Северный Венец, д. 32<br>
+                        </p>
+                        <div class="address-actions">
+                            <button class="btn btn-outline btn-sm">Изменить</button>
+                            <button class="btn btn-outline btn-sm">Удалить</button>
+                        </div>
+                    </div>
+                    <div class="address-card">
+                        <div class="address-header">
+                            <span class="address-title">Рабочий адрес</span>
+                        </div>
+                        <p class="address-text">
+                            г. Ульяновск, ул. Северный Венец, д. 32<br>
+                        </p>
+                        <div class="address-actions">
+                            <button class="btn btn-outline btn-sm">Сделать основным</button>
+                            <button class="btn btn-outline btn-sm">Удалить</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="security" class="profile-section">
+                <div class="section-header">
+                    <h2>Безопасность</h2>
+                </div>
+                <div class="security-settings">
+                    <div class="setting-item">
+                        <div>
+                            <h4>Сменить пароль</h4>
+                            <p>Рекомендуем менять пароль каждые 3 месяца</p>
+                        </div>
+                        <button class="btn btn-outline">Изменить</button>
+                    </div>
+                    <div class="setting-item">
+                        <div>
+                            <h4>Двухфакторная аутентификация</h4>
+                            <p>Дополнительная защита вашего аккаунта</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div>
+                            <h4>История входов</h4>
+                            <p>Последние 10 входов в аккаунт</p>
+                        </div>
+                        <button class="btn btn-outline">Показать</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+<script>
+document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', function(e) {
+        if (this.classList.contains('logout')) return;
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+        this.classList.add('active');
+        document.querySelectorAll('.profile-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.getElementById(targetId).classList.add('active');
+    });
+});
+document.querySelector('.avatar-upload').addEventListener('click', function() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const avatar = document.querySelector('.avatar-circle');
+                avatar.innerHTML = '';
+                avatar.style.backgroundImage = `url(${e.target.result})`;
+                avatar.style.backgroundSize = 'cover';
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+    input.click();
+});
+</script>
+{% endblock %}

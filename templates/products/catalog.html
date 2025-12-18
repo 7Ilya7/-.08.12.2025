@@ -1,0 +1,315 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Каталог товаров | GadgetHub{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/products/catalog.css' %}">
+{% endblock %}
+{% block content %}
+<div class="block-container">
+    <section class="catalog-page">
+        <div class="container">
+            <div class="catalog-header">
+                <div class="catalog-title">
+                    <h1>Каталог товаров</h1>
+                    <p>Найдите идеальный гаджет для себя</p>
+                </div>
+                <button class="filter-toggle" id="filter-toggle">
+                    <i class="fas fa-filter"></i> Фильтры
+                </button>
+            </div>
+            <div class="catalog-layout">
+                <aside class="filters-sidebar" id="filters-sidebar">
+                    <div class="filters-header">
+                        <h3>Фильтры</h3>
+                        <button class="close-filters" id="close-filters">×</button>
+                    </div>
+                    <form method="get" class="filter-form">
+                        <div class="filter-section">
+                            <h4>Категории</h4>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="radio" name="category" value="" 
+                                           {% if not request.GET.category %}checked{% endif %}>
+                                    <span>Все категории</span>
+                                </label>
+                                {% for category in categories %}
+                                <label class="filter-option">
+                                    <input type="radio" name="category" value="{{ category.id }}"
+                                           {% if request.GET.category == category.id|stringformat:"i" %}checked{% endif %}>
+                                    <span>{{ category.name }}</span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="filter-section">
+                            <h4>Цена, ₽</h4>
+                            <div class="price-range">
+                                <input type="number" name="min_price" placeholder="От" 
+                                       class="price-input" value="{{ request.GET.min_price }}">
+                                <span class="price-separator">—</span>
+                                <input type="number" name="max_price" placeholder="До" 
+                                       class="price-input" value="{{ request.GET.max_price }}">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary apply-filters">
+                            Применить фильтры
+                        </button>
+                        <a href="{% url 'products:catalog' %}" class="btn btn-outline reset-filters">
+                            Сбросить фильтры
+                        </a>
+                    </form>
+                </aside>
+                <div class="catalog-content">
+                    <div class="sorting-bar">
+                        <div class="sorting-left">
+                            <span class="results-count">
+                                Найдено {{ products|length }} товаров
+                            </span>
+                        </div>
+                        <div class="sorting-right">
+                            <select class="sort-select" onchange="location = this.value;">
+                                <option value="?sort=default">По умолчанию</option>
+                                <option value="?sort=price_asc">По возрастанию цены</option>
+                                <option value="?sort=price_desc">По убыванию цены</option>
+                                <option value="?sort=newest">Сначала новинки</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="products-grid">
+                        {% if products %}
+                            {% for product in products %}
+                            <div class="product-item">
+                                <div class="product-image">
+                                    {% if forloop.counter <= 2 %}
+                                    <span class="product-badge">Новинка</span>
+                                    {% endif %}
+                                </div>
+                                <div class="product-info">
+                                    <h3 class="product-title">{{ product.name }}</h3>
+                                    <p class="product-category">{{ product.category.name }}</p>
+                                    <div class="product-price">
+                                        <span class="current-price">{{ product.price }} ₽</span>
+                                    </div>
+                                    <div class="product-stock">
+                                        {% if product.stock > 0 %}
+                                            <span class="in-stock">✅ В наличии</span>
+                                        {% else %}
+                                            <span class="out-stock">❌ Нет в наличии</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="product-actions">
+                                        <a href="{% url 'products:product_detail' product.id product.slug %}" 
+                                           class="btn btn-primary">
+                                            Подробнее
+                                        </a>
+                                        {% if product.stock > 0 %}
+                                        <button class="btn btn-outline add-to-cart" data-id="{{ product.id }}">
+                                            <i class="fas fa-shopping-cart">В корзину</i>
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="empty-catalog">
+                                <i class="fas fa-search"></i>
+                                <h3>Товары не найдены</h3>
+                                <p>Попробуйте изменить параметры фильтрации</p>
+                                <a href="{% url 'products:catalog' %}" class="btn btn-primary">
+                                    Показать все товары
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    const csrftoken = getCookie('csrftoken');
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const productId = this.getAttribute('data-id');
+            const btn = this;
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            fetch(`/cart/add/${productId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRFToken': csrftoken,
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    btn.innerHTML = '<i class="fas fa-check"></i> Добавлено';
+                    btn.style.background = '#28a745';
+                    btn.style.borderColor = '#28a745';
+                    btn.style.color = '#fff';
+                    updateCartCounter(data.cart_count);
+                    showNotification(data.message, 'success');
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                        btn.style.background = '';
+                        btn.style.borderColor = '';
+                        btn.style.color = '';
+                    }, 2000);
+                } else {
+                    btn.innerHTML = '<i class="fas fa-exclamation-circle"></i> Ошибка';
+                    showNotification(data.message, 'error');
+                    
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                    }, 2000);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                btn.innerHTML = '<i class="fas fa-exclamation-circle"></i> Ошибка';
+                showNotification('Произошла ошибка', 'error');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }, 2000);
+            });
+        });
+    });
+    function updateCartCounter(count) {
+        const cartCounter = document.querySelector('.cart-counter');
+        if (cartCounter) {
+            cartCounter.textContent = count;
+            cartCounter.style.display = 'inline-block';
+            cartCounter.style.transform = 'scale(1.3)';
+            setTimeout(() => {
+                cartCounter.style.transform = 'scale(1)';
+            }, 300);
+        }
+    }
+    function showNotification(message, type = 'success') {
+        const notification = document.createElement('div');
+        notification.className = `notification notification-${type}`;
+        notification.innerHTML = `
+            <div class="notification-content">
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            </div>
+            <button class="notification-close">&times;</button>
+        `;
+        document.body.appendChild(notification);
+        setTimeout(() => {
+            notification.classList.add('show');
+        }, 10);
+        notification.querySelector('.notification-close').addEventListener('click', () => {
+            notification.classList.remove('show');
+            setTimeout(() => {
+                notification.remove();
+            }, 300);
+        });
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 300);
+            }
+        }, 5000);
+    }
+    const style = document.createElement('style');
+    style.textContent = `
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-left: 4px solid #28a745;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            padding: 16px 20px;
+            min-width: 300px;
+            max-width: 400px;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+            z-index: 9999;
+        }
+        .notification.show {
+            transform: translateX(0);
+        }
+        .notification-error {
+            border-left-color: #dc3545;
+        }
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .notification-content i {
+            font-size: 20px;
+        }
+        .notification-success .notification-content i {
+            color: #28a745;
+        }
+        .notification-error .notification-content i {
+            color: #dc3545;
+        }
+        .notification-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #999;
+            line-height: 1;
+        }
+        .cart-counter {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+    `;
+    document.head.appendChild(style);
+    fetch('/cart/info/')
+        .then(response => response.json())
+        .then(data => {
+            updateCartCounter(data.count);
+        });
+});
+</script>
+{% endblock %}

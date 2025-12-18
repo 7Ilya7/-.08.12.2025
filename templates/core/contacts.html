@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Контакты | GadgetHub{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/core/contacts.css' %}">
+{% endblock %}
+{% block content %}
+<div class="contacts-container">
+    <div class="contacts-header">
+        <h1>Контакты</h1>
+        <p class="contacts-subtitle">Мы всегда на связи и готовы помочь с любыми вопросами</p>
+    </div>
+    <div class="contacts-grid">
+        <div class="contact-info">
+            <h2>Контактная информация</h2>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <div class="contact-content">
+                        <h3>Телефон</h3>
+                        <p>
+                            <a href="tel:+89999999999">8 (999) 999-99-99</a><br>
+                            Бесплатный звонок по России
+                        </p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-content">
+                        <h3>Email</h3>
+                        <p>
+                            <a href="mailto:info@gadgethub.ru">info@gadgethub.ru</a><br>
+                            Для общих вопросов
+                        </p>
+                        <p>
+                            <a href="mailto:support@gadgethub.ru">support@gadgethub.ru</a><br>
+                            Техническая поддержка
+                        </p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-content">
+                        <h3>Адрес</h3>
+                        <p>
+                            г. Ульяновск, ул. Северный Венец, 32<br>
+                        </p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-content">
+                        <h3>Режим работы</h3>
+                        <p>
+                            Пн-Пт: 9:00 - 21:00<br>
+                            Сб-Вс: 10:00 - 18:00<br>
+                            Без выходных
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="contact-form-section">
+            <h2>Обратная связь</h2>
+            <form method="post" class="contact-form">
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Имя *</label>
+                        <input type="text" id="name" name="name" required 
+                               placeholder="Ваше имя">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required 
+                               placeholder="example@email.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone" 
+                           placeholder="+7 (___) ___-__-__">
+                </div>
+                <div class="form-group">
+                    <label for="subject">Тема обращения *</label>
+                    <select id="subject" name="subject" required>
+                        <option value="" disabled selected>Выберите тему</option>
+                        <option value="order">Вопрос по заказу</option>
+                        <option value="product">Вопрос о товаре</option>
+                        <option value="delivery">Доставка и самовывоз</option>
+                        <option value="warranty">Гарантия и возврат</option>
+                        <option value="cooperation">Сотрудничество</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Сообщение *</label>
+                    <textarea id="message" name="message" rows="5" required 
+                              placeholder="Опишите ваш вопрос..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox">
+                        <input type="checkbox" required>
+                        <span class="checkmark"></span>
+                        Я согласен на обработку персональных данных
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    Отправить сообщение
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="map-section">
+    <h2>Как нас найти</h2>
+    <div class="map-container">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d18605.387855195437!2d48.381927577992116!3d54.34507907758346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x415d3a02350e60f1%3A0x71f41ea55fac4e37!2z0KPQu9GM0Y_QvdC-0LLRgdC60LjQuSDQs9C-0YHRg9C00LDRgNGB0YLQstC10L3QvdGL0Lkg0YLQtdGF0L3QuNGH0LXRgdC60LjQuSDRg9C90LjQstC10YDRgdC40YLQtdGCICjQo9C70JPQotCjKQ!5e0!3m2!1sru!2sru!4v1765960451463!5m2!1sru!2sru" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</div>
+    <div class="faq-section">
+        <h2>Часто задаваемые вопросы</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-question">
+                    Какой срок доставки?
+                </div>
+                <div class="faq-answer">
+                    <p>Срок доставки зависит от вашего региона и выбранного способа доставки. В Ульяновске и Новоульяновске доставка занимает 1-2 дня, в другие города России — 3-7 дней.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Можно ли вернуть товар?
+                </div>
+                <div class="faq-answer">
+                    <p>Да, вы можете вернуть товар в течение 14 дней с момента получения, если он не был в употреблении и сохранен товарный вид.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Есть ли гарантия на товары?
+                </div>
+                <div class="faq-answer">
+                    <p>На все товары предоставляется гарантия от производителя от 1 до 3 лет. Подробную информацию можно найти в описании каждого товара.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Как оплатить заказ?
+                </div>
+                <div class="faq-answer">
+                    <p>Мы принимаем оплату банковскими картами (Сбербанк, Т-банк, Альфа-банк), через онлайн-банкинг, наличными курьеру или в пункте выдачи.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+document.querySelectorAll('.faq-question').forEach(question => {
+    question.addEventListener('click', function() {
+        const item = this.parentElement;
+        item.classList.toggle('active');
+    });
+});
+const phoneInput = document.getElementById('phone');
+phoneInput.addEventListener('input', function(e) {
+    let value = this.value.replace(/\D/g, '');
+    if (value.length > 0) {
+        value = '+7 (' + value;
+        if (value.length > 7) value = value.slice(0, 7) + ') ' + value.slice(7);
+        if (value.length > 12) value = value.slice(0, 12) + '-' + value.slice(12);
+        if (value.length > 15) value = value.slice(0, 15) + '-' + value.slice(15);
+        if (value.length > 18) value = value.slice(0, 18);
+    }
+    this.value = value;
+});
+const contactForm = document.querySelector('.contact-form');
+contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Спасибо! Ваше сообщение отправлено. Мы свяжемся с вами в ближайшее время.');
+    this.reset();
+});
+</script>
+{% endblock %}
